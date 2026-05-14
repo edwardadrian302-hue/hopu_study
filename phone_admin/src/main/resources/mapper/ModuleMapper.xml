@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hp.phone_admin.dao.ModuleMapper">
+    <resultMap id="moduleMap" type="ModuleTreeNode">
+        <result property="text" column="p_name"/>
+        <result property="href" column="p_url"/>
+        <collection property="nodes" javaType="java.util.List" ofType="ModuleTreeNode">
+            <result property="text" column="c_name"/>
+            <result property="href" column="c_url"/>
+            <result property="checked" column="checked"/>
+        </collection>
+    </resultMap>
+    <select id="selectModuleByAccount" resultType="Module" parameterType="java.lang.String">
+                SELECT  m.module_id,m.module_code,m.module_name,m.link_url,m.module_order,m.parent_module,m.module_desc,m.expanded,m.leaf
+                FROM tb_user u JOIN tb_role r JOIN tb_user_role ur JOIN tb_module m JOIN tb_role_module rm
+                ON u.user_id = ur.user_id AND r.role_id = ur.role_id AND m.module_code=rm.module_id AND rm.role_id=r.role_id
+                AND u.user_login_account = #{account};
+    </select>
+
+    <select id="selectModuleTreeNodeByAccount" resultMap="moduleMap" parameterType="java.lang.String">
+            select p.module_name p_name,p.link_url p_url,c.module_name c_name,c.link_url c_url
+            from tb_user u
+            join tb_role r
+            join tb_user_role ur
+            join tb_role_module rm
+            join tb_module p
+            join tb_module c
+            on u.user_id = ur.user_id
+            and r.role_id = ur.role_id
+            and c.module_code = rm.module_id
+            and r.role_id = rm.role_id
+            and p.module_code = c.parent_module
+            and p.parent_module = '0101'
+            and u.user_login_account = #{account};
+    </select>
+    
+    
+    <select id="selectModuleTreeBodeByRoleName" resultMap="moduleMap" parameterType="java.lang.String">
+ select DISTINCT p.module_name p_name,c.module_name c_name,c.link_url c_url,
+    case
+    	when
+    		exists(
+    			select * from (
+   				SELECT DISTINCT c.module_name c_name1
+    				FROM tb_role r
+    				JOIN tb_role_module rm
+    				JOIN tb_module p
+    				JOIN tb_module c
+    				ON
+    				c.module_code = rm.module_id
+    				AND r.role_id = rm.role_id
+    				AND p.module_code = c.parent_module
+    				AND p.parent_module = '0101'
+    				AND r.role_name =#{roleName}
+    			) role_module
+    			where role_module.c_name1 = c.module_name
+    		)
+      then 'true'
+    	else 'false'
+    end checked
+    from tb_role r
+    join tb_role_module rm
+    join tb_module p
+    join tb_module c
+    on  c.module_code = rm.module_id
+    and r.role_id = rm.role_id
+    and p.module_code = c.parent_module
+    and p.parent_module = '0101';
+    </select>
+
+
+</mapper>

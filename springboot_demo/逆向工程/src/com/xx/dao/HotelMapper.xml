@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.xx.dao.HotelMapper">
+  <resultMap id="BaseResultMap" type="com.xx.entity.Hotel">
+    <id column="hotel_id" jdbcType="INTEGER" property="hotelId" />
+    <result column="hotel_name" jdbcType="VARCHAR" property="hotelName" />
+    <result column="hotel_tel" jdbcType="VARCHAR" property="hotelTel" />
+    <result column="hotel_star" jdbcType="VARCHAR" property="hotelStar" />
+    <result column="hotel_img" jdbcType="VARCHAR" property="hotelImg" />
+    <result column="hotel_address" jdbcType="VARCHAR" property="hotelAddress" />
+  </resultMap>
+  <sql id="Base_Column_List">
+    hotel_id, hotel_name, hotel_tel, hotel_star, hotel_img, hotel_address
+  </sql>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_hotel
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_hotel
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </delete>
+  <insert id="insert" parameterType="com.xx.entity.Hotel">
+    insert into tb_hotel (hotel_id, hotel_name, hotel_tel, 
+      hotel_star, hotel_img, hotel_address
+      )
+    values (#{hotelId,jdbcType=INTEGER}, #{hotelName,jdbcType=VARCHAR}, #{hotelTel,jdbcType=VARCHAR}, 
+      #{hotelStar,jdbcType=VARCHAR}, #{hotelImg,jdbcType=VARCHAR}, #{hotelAddress,jdbcType=VARCHAR}
+      )
+  </insert>
+  <insert id="insertSelective" parameterType="com.xx.entity.Hotel">
+    insert into tb_hotel
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="hotelId != null">
+        hotel_id,
+      </if>
+      <if test="hotelName != null">
+        hotel_name,
+      </if>
+      <if test="hotelTel != null">
+        hotel_tel,
+      </if>
+      <if test="hotelStar != null">
+        hotel_star,
+      </if>
+      <if test="hotelImg != null">
+        hotel_img,
+      </if>
+      <if test="hotelAddress != null">
+        hotel_address,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="hotelId != null">
+        #{hotelId,jdbcType=INTEGER},
+      </if>
+      <if test="hotelName != null">
+        #{hotelName,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelTel != null">
+        #{hotelTel,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelStar != null">
+        #{hotelStar,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelImg != null">
+        #{hotelImg,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelAddress != null">
+        #{hotelAddress,jdbcType=VARCHAR},
+      </if>
+    </trim>
+  </insert>
+  <update id="updateByPrimaryKeySelective" parameterType="com.xx.entity.Hotel">
+    update tb_hotel
+    <set>
+      <if test="hotelName != null">
+        hotel_name = #{hotelName,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelTel != null">
+        hotel_tel = #{hotelTel,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelStar != null">
+        hotel_star = #{hotelStar,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelImg != null">
+        hotel_img = #{hotelImg,jdbcType=VARCHAR},
+      </if>
+      <if test="hotelAddress != null">
+        hotel_address = #{hotelAddress,jdbcType=VARCHAR},
+      </if>
+    </set>
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.xx.entity.Hotel">
+    update tb_hotel
+    set hotel_name = #{hotelName,jdbcType=VARCHAR},
+      hotel_tel = #{hotelTel,jdbcType=VARCHAR},
+      hotel_star = #{hotelStar,jdbcType=VARCHAR},
+      hotel_img = #{hotelImg,jdbcType=VARCHAR},
+      hotel_address = #{hotelAddress,jdbcType=VARCHAR}
+    where hotel_id = #{hotelId,jdbcType=INTEGER}
+  </update>
+</mapper>

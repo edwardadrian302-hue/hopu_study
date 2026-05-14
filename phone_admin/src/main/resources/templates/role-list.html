@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base th:href="${#request.getContextPath()+'/'}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-treeview.css" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/dashboard.css" rel="stylesheet">
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap-treeview.js"></script>
+    <title>角色管理</title>
+    <style>
+        .delete{
+            cursor: pointer;
+        }
+        .update{
+            cursor: pointer;
+        }
+    </style>
+
+<!--    <link href="css/bootstrap.min.css" rel="stylesheet">-->
+
+
+</head>
+<body>
+
+<div class="container">
+    <button class="btn btn-sm btn-info" id="grant">角色授权</button>
+    <button class="btn btn-sm btn-info" id="addRole">添加角色</button>
+<table class="table table-bordered table-responsive">
+    <tr>
+        <th></th>
+        <th>角色编号</th>
+        <th>角色名称</th>
+        <th>角色描述</th>
+        <th>角色顺序</th>
+        <th>角色类型</th>
+        <th colspan="2">操作</th>
+    </tr>
+    <tr th:each="role:${roles}" class="role-tr">
+        <td>
+            <input type="checkbox" class="ck-role">
+        </td>
+        <td th:text="${role.roleId}" class="roleid"></td>
+        <td th:text="${role.roleName}" class="rolename"></td>
+        <td th:text="${role.roleDesc}"></td>
+        <td th:text="${role.roleOrder}"></td>
+        <td th:text="${role.roleType}"></td>
+        <td><a class="delete">删除</a></td>
+        <td><a class="update">更新</a></td>
+<!--        <td><a th:href="'http://localhost:8080/role/deleteRole?roleId='+${role.roleId}">删除</a></td>-->
+<!--        <td><a th:href="'http://localhost:8080/role/isRole?roleId='+${role.roleId}">更新</a></td>-->
+        </td>
+    </tr>
+</table>
+</div>
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+            </div>
+            <div class="modal-body">
+                ...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="myModal1" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel1">添加角色</h4>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input type="text" name="roleId" id="roleId" placeholder="请输入角色编号"/><br/>
+                    <input type="text" name="roleName" id="roleName" placeholder="请输入角色名称"/><br/>
+                    <input type="text" name="roleDesc" id="roleDesc" placeholder="请输入角色描述"/><br/>
+                    <input type="text" name="roleOrder" id="roleOrder" placeholder="请输入角色顺序"/><br/>
+                    <input type="text" name="roleType" id="roleType" placeholder="请输入角色类型"/><br/>
+                    <input type="button" id="ok" value="添加用户"/>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="myModal2" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel2">更新角色</h4>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <input type="text" name="roleId" id="roleId1" placeholder="请输入角色编号"/><br/>
+                    <input type="text" name="roleName" id="roleName1" placeholder="请输入角色名称"/><br/>
+                    <input type="text" name="roleDesc" id="roleDesc1" placeholder="请输入角色描述"/><br/>
+                    <input type="text" name="roleOrder" id="roleOrder1" placeholder="请输入角色顺序"/><br/>
+                    <input type="text" name="roleType" id="roleType1" placeholder="请输入角色类型"/><br/>
+                    <input  type="button" id="ok1" value="更新用户"/>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--<script type="text/javascript"src="js/jquery-3.1.1.js"></script>-->
+<script type="text/javascript"src="js/jquery.js"></script>
+<script type="text/javascript" src="js/bootstrap.min.js"></script>
+<script type="text/javascript" src="js/bootstrap-treeview.js"></script>
+<script type="text/javascript">
+    $(function(){
+        $(".delete").click(function(){
+            var roleId=$(this).parent().parent().find(".roleid").text();
+            $.post("http://localhost:8080/role/deleteRole",{roleId:roleId},function(value){
+                $(".container").load("role/role-list.html");
+            })
+        })
+
+
+        $(".update").click(function(){
+            var roleId=$(this).parent().parent().find(".roleid").text();
+            $.post("http://localhost:8080/role/isRole",{roleId:roleId},function(value){
+                console.log(value);
+                if(value!=null){
+                    $("#myModal2").modal("show");
+                    $("#roleId1").val(value.roleId)
+                    $("#roleName1").val(value.roleName)
+                    $("#roleDesc1").val(value.roleDesc)
+                    $("#roleOrder1").val(value.roleOrder)
+                    $("#roleType1").val(value.roleType)
+                    console.log($("#roleId1").val())
+                    $("#ok1").click(function(){
+                        console.log("进入更新")
+                        $.post("http://localhost:8080/role/updateRole",
+                            {
+                                roleId: $("#roleId1").val(),
+                                roleName: $("#roleName1").val(),
+                                roleDesc: $("#roleDesc1").val(),
+                                roleOrder: $("#roleOrder1").val(),
+                                roleType: $("#roleType1").val()
+                            }, function (value) {
+                                $("#myModal2").modal("hide");
+                                $(".container").load("role/role-list.html");
+                            })
+                    })
+                }
+                //$(".container").load("role/role-list.html");
+            })
+        })
+
+
+
+
+        $("#addRole").click(function(){
+            // console.log("进行添加的跳转")
+            $("#myModal1").modal("show");
+        })
+
+        $("#ok").click(function(){
+            $.post("http://localhost:8080/role/addRole1",
+                {
+                    roleId: $("#roleId").val(),
+                    roleName: $("#roleName").val(),
+                    roleDesc: $("#roleDesc").val(),
+                    roleOrder: $("#roleOrder").val(),
+                    roleType: $("#roleType").val()
+                }, function (value) {
+                    $("#myModal1").modal("hide");
+                    $(".container").load("role/role-list.html")
+                    // $.post("http://localhost:8080/role/role-list.html",function(){
+                    //     console.log("添加后的更新")
+                    // })
+            })
+
+        })
+
+
+        $(".role-tr").click(function(){
+            $(".ck-role").prop("checked",false)
+            $(this).find(".ck-role").prop("checked",true);
+        })
+
+        $("#grant").click(function() {
+           var role;
+            var flag = false;
+            $(".ck-role").each(function () {
+                //console.log($(this).prop("checked") )
+                if ($(this).prop("checked") == true) {
+                    flag = true;
+                   role=$(this).parent().parent().find(".rolename").text()
+                    console.log(role+"ok")
+                }
+            })
+                if (flag) {
+                    //console.log("yes")
+            $("#myModal").modal("show");
+            $.post("http://localhost:8080/module/roletree", {roleName: role}, function (value) {
+                var data = value.data;
+                console.log(data)
+               var tree= $('.modal-body').treeview({
+                    //展开的级别1，不展开
+                    levels: 1,
+                    //树节点的数据
+                    data: data,
+                    showCheckbox: true,
+
+                    onNodeChecked: function(event, node) {
+                        console.log("text"+node.text);
+                        if(node.parentId!=undefined){
+                            tree.treeview("checkNode",node.parentId)
+                        }
+
+                       // console.log(node)
+                        $.post("http://localhost:8080/rolemodule/add", {roleName: role,moduleName:node.text}, function (value) {
+                            console.log("data"+value.data)
+                        })
+                        console.log("被选中")
+                    },
+                    onNodeUnchecked: function (event, node) {
+                        if(node.nodes!=undefined && node.nodes.length>0){
+                            for(var i=0;i<node.nodes.length;i++){
+                                tree.treeview("uncheckNode",node.nodes[i].nodeId)
+                            }
+
+                        }
+
+                        $.post("http://localhost:8080/rolemodule/delete", {roleName: role,moduleName:node.text}, function (value) {
+                            if(value.data==true){
+
+                            }
+                            console.log(value.data)
+                        })
+                        console.log("未被选中")
+                    }
+                },"getChecked");
+            })
+        }else{
+                    alert("请选择授权的角色")
+                }
+
+        })
+    })
+</script>
+</body>
+</html>

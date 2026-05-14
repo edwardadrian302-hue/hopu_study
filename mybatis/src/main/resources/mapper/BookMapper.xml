@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--配置接口的映射，namespace命名空间设置为包名+接口名-->
+<mapper namespace="com.hopu.mybatis.dao.BookMapper">
+
+    <!--配置结果映射 id是名称，type是实体类类名-->
+    <resultMap id="bookMap" type="com.hopu.mybatis.entity.TbBook">
+        <!--配置主键，property是对象属性名，column表的列名，javatype是属性类型，jdbcType是列类型-->
+        <id property="bookId" column="book_id" javaType="java.lang.Long" />
+        <!--配置非主键列-->
+        <result property="bookName" column="book_name"/>
+        <result property="bookPrice" column="book_price"/>
+        <result property="bookAuthor" column="book_author"/>
+        <result property="bookPublishDate" column="book_publish_date"/>
+        <result property="bookImage" column="book_image"/>
+    </resultMap>
+
+    <!--配置add方法的SQL语句 id是方法名 parameterType是参数类型
+    SQL语句中#{参数} 参数名和实体类的属性一致
+    -->
+    <insert id="add" parameterType="com.hopu.mybatis.entity.TbBook">
+        insert into tb_book(book_name, book_price, book_author, book_publish_date, book_image)
+        values(#{bookName},#{bookPrice},#{bookAuthor},#{bookPublishDate},#{bookImage})
+    </insert>
+
+    <update id="update" parameterType="com.hopu.mybatis.entity.TbBook">
+        update tb_book
+        <trim prefix="set" suffixOverrides=",">
+            <if test="bookName != null and bookName != '' ">
+                book_name=#{bookName},
+            </if>
+            <if test="bookPrice > 0 ">
+                book_price=#{bookPrice},
+            </if>
+            <if test="bookAuthor != null and bookAuthor != '' ">
+                book_author=#{bookAuthor},
+            </if>
+            <if test="bookPublishDate != null and bookPublishDate != '' ">
+                book_publish_date=#{bookPublishDate},
+            </if>
+            <if test="bookImage != null and bookImage != '' ">
+                book_image=#{bookImage},
+            </if>
+        </trim>
+        where book_id=#{bookId}
+    </update>
+
+    <delete id="delete" parameterType="java.lang.Long">
+        delete from tb_book where book_id=#{bookId}
+    </delete>
+
+    <select id="selectAll" resultMap="bookMap">
+        select * from tb_book
+    </select>
+
+    <select id="selectById" resultMap="bookMap"
+        parameterType="java.lang.Long">
+        select * from tb_book where book_id=#{bookId}
+    </select>
+
+    <select id="selectByBook"
+            parameterType="com.hopu.mybatis.entity.TbBook"
+            resultMap="bookMap">
+        select * from tb_book
+        <where>
+            <if test="bookName != null and bookName != '' ">
+                book_name like concat('%',#{bookName},'%')
+            </if>
+            <if test="bookAuthor != null and bookAuthor != '' ">
+                and book_author = #{bookAuthor}
+            </if>
+            <if test="bookPrice > 0 ">
+                and book_price = #{bookPrice}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectByAuthorNames" parameterType="java.util.List"
+            resultMap="bookMap">
+        select * from tb_book
+        <where>
+            book_author in
+            <foreach collection="authorNames" item="name"
+                     open="(" close=")" separator=",">
+                #{name}
+            </foreach>
+        </where>
+    </select>
+
+</mapper>

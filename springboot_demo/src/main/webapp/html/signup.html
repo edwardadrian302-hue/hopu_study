@@ -1,0 +1,98 @@
+
+<!--
+Author: W3layouts
+Author URL: http://w3layouts.com
+License: Creative Commons Attribution 3.0 Unported
+License URL: http://creativecommons.org/licenses/by/3.0/
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Internship Sign In & Sign Up Form a Responsive Widget Template :: w3layouts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Internship Sign In & Sign Up Form Responsive Widget,Login form widgets, Sign up Web forms , Login signup Responsive web form,Flat Pricing table,Flat Drop downs,Registration Forms,News letter Forms,Elements" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+<!-- Custom Theme files -->
+<link href="../css/font-awesome.min.css" rel="stylesheet" type="text/css" media="all">
+<link href="../css/snow.css" rel="stylesheet" type="text/css" media="all" />
+<link href="../css/style.css" rel="stylesheet" type="text/css" media="all" />
+<script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+<script src="https://cdn.staticfile.org/axios/0.18.0/axios.min.js"></script>
+<!-- //Custom Theme files -->
+<!-- web font -->
+<!--<link href="//fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+<link href="//fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet">
+-->
+<!-- //web font -->
+</head>
+<body>
+<div class="snow-container">
+			  <div class="snow foreground"></div>
+			  <div class="snow foreground layered"></div>
+			  <div class="snow middleground"></div>
+			  <div class="snow middleground layered"></div>
+			  <div class="snow background"></div>
+			  <div class="snow background layered"></div>
+			</div>
+
+<div class="top-buttons-agileinfo">
+<a href="login.html">登录</a><a href="signup.html" class="active">注册</a>
+</div>
+<h1>Internship Sign In & Sign Up Form</h1>
+<div class="main-agileits">
+<!--form-stars-here-->
+		<div class="form-w3-agile">
+			<h2 class="sub-agileits-w3layouts">Sign Up</h2>
+			<form id="form" action="" method="post" enctype="multipart/form-data">
+				  <input type="hidden" name="userId" value=0 /> 
+					<input type="text" name="userName" placeholder="Username"  id="username" required="" />
+					<input type="password" name="userPassword" placeholder="Password" id="password" required="" />
+					<!--<input type="password" name="user" placeholder="Confirm Password" id="password2" required="" />-->
+					
+					<input type="text" name="userTel" placeholder="telephone" id="telephone" required="" />
+					<input type="text" name="userLevel" placeholder="level"  id="level" required="" />
+					<input type="text" name="userEmail" placeholder="email" id="email" required="" />
+					<!--<input type="hidden" name="userImg" value="0" />-->
+					<input type="file" name="pic" placeholder="image" id="img" required="" />
+				<div class="submit-w3l">
+					<input type="button" value="Sign up" onClick="sign()">
+				</div>
+			</form>
+		</div>
+		</div>
+<!--//form-ends-here-->
+<!-- copyright -->
+	<div class="copyright w3-agile">
+		<p> © 2020 Internship Sign In & Sign Up Form . All rights reserved | Design by <a href="http://w3layouts.com/" target="_blank">W3layouts</a></p>
+	</div>
+	<!-- //copyright --> 
+	<script type="text/javascript" src="../js/jquery-3.1.1.js"></script>
+
+
+	<script type="text/javascript">
+		 function sign() {
+            //以json格式包装表单数据
+            var data = new FormData($("#form")[0]);
+            console.log(data)
+            $.ajax({
+                type:"post",
+                url:"http://localhost:8080/user1/add", //html中用全路径
+                data:data,      //参数值
+                dataType: "json",//参数类型
+                cache: false,
+                processData: false,
+                contentType: false,
+                async:true,
+                success:function(result){
+                    alert(result.msg);
+                },
+                error:function(result){
+                    alert(result);
+                }
+            });
+        }
+	</script>
+</body>
+</html>

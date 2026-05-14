@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <base th:href="${#request.getContextPath()+'/'}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/bootstrap-treeview.css" rel="stylesheet">
+    <!-- Custom styles for this template -->
+    <link href="css/dashboard.css" rel="stylesheet">
+    <script type="text/javascript" src="js/jquery.js"></script>
+    <script type="text/javascript" src="js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="js/bootstrap-treeview.js"></script>
+    <title>用户管理</title>
+
+    <!--    <link href="css/bootstrap.min.css" rel="stylesheet">-->
+
+
+</head>
+<body>
+
+<div class="container">
+    <button class="btn btn-sm btn-info" id="grant">用户授权</button>
+    <button class="btn btn-sm btn-info" id="addUserRole">为用户添加角色</button>
+    <button class="btn btn-sm btn-info" id="addUser">添加用户</button>
+    <table class="table table-bordered table-responsive">
+        <tr>
+            <th></th>
+            <th>用户id</th>
+            <th>用户名</th>
+            <th>账号</th>
+            <th>密码</th>
+            <th>账号类型</th>
+            <th>用户类型</th>
+            <th>状态</th>
+            <th>登录时间</th>
+            <th>角色id</th>
+            <th>用户图标</th>
+            <th colspan="2">操作</th>
+        </tr>
+        <tr th:each="user:${users}" class="user-tr">
+            <td>
+                <input type="checkbox" class="ck-user">
+            </td>
+            <td th:text="${user.userId}" class="userId11"></td>
+            <td th:text="${user.userName}"></td>
+            <td th:text="${user.userLoginAccount}"></td>
+            <td th:text="${user.userLoginPwd}"></td>
+            <td th:text="${user.remark}"></td>
+            <td th:text="${user.userType}"></td>
+            <td th:text="${user.loginTime}"></td>
+            <td th:text="${user.roleId}"></td>
+            <td th:text="${user.userIcon}"></td>
+            <td></td>
+            <td></td>
+            </td>
+        </tr>
+    </table>
+</div>
+<div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Modal title</h4>
+            </div>
+            <div class="modal-body">
+                ...
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!--<script type="text/javascript"src="js/jquery-3.1.1.js"></script>-->
+<script type="text/javascript"src="js/jquery.js"></script>
+<script type="text/javascript" src="js/bootstrap.min.js"></script>
+<script type="text/javascript" src="js/bootstrap-treeview.js"></script>
+<script type="text/javascript">
+    $(function(){
+        $(".user-tr").click(function(){
+            $(".ck-user").prop("checked",false)
+            $(this).find(".ck-user").prop("checked",true);
+        })
+
+        $("#grant").click(function() {
+            var userId;
+            var flag = false;
+            if ($(".ck-user").each(function () {
+                //console.log($(this).prop("checked") )
+                if ($(this).prop("checked") == true) {
+                    flag = true;
+                    userId=$(this).parent().parent().find(".userId11").text()
+                    console.log(userId+"ok")
+                }
+            }))
+                if (flag) {
+                    $("#myModal").modal("show");
+                    $.post("http://localhost:8080/user/tree", {uId: userId}, function (value) {
+                        var data = value.data;
+                        console.log(data)
+
+                        $('.modal-body').treeview({
+                            //展开的级别1，不展开
+                            levels: 1,
+                            //树节点的数据
+                            data: data,
+                            showCheckbox: true,
+
+                            onNodeChecked: function(event, node) {
+
+                                $.post("http://localhost:8080/userrole/add", {userId: userId,moduleName:node.text}, function (value) {
+                                    console.log(value.data)
+                                })
+                                console.log("被选中")
+                            },
+                            onNodeUnchecked: function (event, node) {
+                                $.post("http://localhost:8080/userrole/delete", {userId: userId,moduleName:node.text}, function (value) {
+                                    if(value.data==true){
+                                    }
+                                    console.log(value.data)
+                                })
+                                console.log("未被选中")
+                            }
+                        },"getChecked");
+                    })
+                }else{
+                    alert("请选择授权的用户")
+                }
+
+        })
+    })
+</script>
+</body>
+</html>

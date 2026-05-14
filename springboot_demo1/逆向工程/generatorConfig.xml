@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE generatorConfiguration
+  PUBLIC "-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+  "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+<generatorConfiguration>
+    <!--驱动包位置-->
+    <classPathEntry    location="mysql-connector-java-5.1.40.jar"/>
+    <context id="DB2Tables"    targetRuntime="MyBatis3">
+        <commentGenerator>
+            <property name="suppressDate" value="true"/>
+            <property name="suppressAllComments" value="true"/>
+        </commentGenerator>
+        <!--jdbc连接配置-->
+        <jdbcConnection driverClass="com.mysql.jdbc.Driver" 
+		connectionURL="jdbc:mysql://localhost/my03?serverTimezone=GMT" userId="root" password="root">
+        </jdbcConnection>
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="false"/>
+        </javaTypeResolver>
+        <!--实体类生成位置-->
+        <javaModelGenerator targetPackage="com.hp.springboot_demo.bean" targetProject="../src/main/java">
+            <property name="enableSubPackages" value="true"/>
+            <property name="trimStrings" value="true"/>
+        </javaModelGenerator>
+      
+		<!--映射文件生成位置-->
+        <sqlMapGenerator targetPackage="mapper" targetProject="../src/main/resources">
+            <property name="enableSubPackages" value="true"/>
+        </sqlMapGenerator>
+
+          <!--dao层生成位置-->
+        <javaClientGenerator type="XMLMAPPER" targetPackage="com.hp.springboot_demo.dao" targetProject="../src/main/java">
+            <property name="enableSubPackages" value="true"/>
+        </javaClientGenerator>
+        <!--表的配置-->
+       <table tableName="tb_user" domainObjectName="TB_user"/>
+	    
+	   
+        </context>
+</generatorConfiguration>

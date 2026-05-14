@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/hopu_study.iml" filepath="$PROJECT_DIR$/.idea/hopu_study.iml" />
+      <module fileurl="file://$PROJECT_DIR$/lambda_test/lambda_test.iml" filepath="$PROJECT_DIR$/lambda_test/lambda_test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../mybatis/mybatis.iml" filepath="$PROJECT_DIR$/../mybatis/mybatis.iml" />
+      <module fileurl="file://$PROJECT_DIR$/phone_admin/phone_admin.iml" filepath="$PROJECT_DIR$/phone_admin/phone_admin.iml" />
+      <module fileurl="file://$PROJECT_DIR$/shiro/shiro.iml" filepath="$PROJECT_DIR$/shiro/shiro.iml" />
+      <module fileurl="file://$PROJECT_DIR$/springboot_demo/springboot_demo.iml" filepath="$PROJECT_DIR$/springboot_demo/springboot_demo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/springboot_demo1/springboot_demo (1).iml" filepath="$PROJECT_DIR$/springboot_demo1/springboot_demo (1).iml" />
+      <module fileurl="file://$PROJECT_DIR$/ssm_demo/ssm_demo.iml" filepath="$PROJECT_DIR$/ssm_demo/ssm_demo.iml" />
+      <module fileurl="file://$PROJECT_DIR$/test/test.iml" filepath="$PROJECT_DIR$/test/test.iml" />
+    </modules>
+  </component>
+</project>

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.hp.springboot_demo.dao.TB_phone_price_detailMapper">
+  <resultMap id="BaseResultMap" type="com.hp.springboot_demo.bean.TB_phone_price_detail">
+    <id column="phone_price_detail_id" jdbcType="INTEGER" property="phonePriceDetailId" />
+    <result column="phone_detail_price" jdbcType="DOUBLE" property="phoneDetailPrice" />
+    <result column="phone_id" jdbcType="INTEGER" property="phoneId" />
+    <result column="phone_detail_id" jdbcType="INTEGER" property="phoneDetailId" />
+<!--    <collection property="bookOrders"-->
+<!--                ofType="com.hp.springboot_demo.bean.TB_phone"-->
+<!--                javaType="java.util.ArrayList"-->
+<!--                select="com.hp.springboot_demo.dao.TB_phoneMapper.selectPhonesByPiceId"-->
+<!--                column=""/>-->
+  </resultMap>
+  <sql id="Example_Where_Clause">
+    <where>
+      <foreach collection="oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Update_By_Example_Where_Clause">
+    <where>
+      <foreach collection="example.oredCriteria" item="criteria" separator="or">
+        <if test="criteria.valid">
+          <trim prefix="(" prefixOverrides="and" suffix=")">
+            <foreach collection="criteria.criteria" item="criterion">
+              <choose>
+                <when test="criterion.noValue">
+                  and ${criterion.condition}
+                </when>
+                <when test="criterion.singleValue">
+                  and ${criterion.condition} #{criterion.value}
+                </when>
+                <when test="criterion.betweenValue">
+                  and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                </when>
+                <when test="criterion.listValue">
+                  and ${criterion.condition}
+                  <foreach close=")" collection="criterion.value" item="listItem" open="(" separator=",">
+                    #{listItem}
+                  </foreach>
+                </when>
+              </choose>
+            </foreach>
+          </trim>
+        </if>
+      </foreach>
+    </where>
+  </sql>
+  <sql id="Base_Column_List">
+    phone_price_detail_id, phone_detail_price, phone_id, phone_detail_id
+  </sql>
+  <select id="selectByExample" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detailExample" resultMap="BaseResultMap">
+    select
+    <if test="distinct">
+      distinct
+    </if>
+    <include refid="Base_Column_List" />
+    from tb_phone_price_detail
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+    <if test="orderByClause != null">
+      order by ${orderByClause}
+    </if>
+  </select>
+  <select id="selectByPrimaryKey" parameterType="java.lang.Integer" resultMap="BaseResultMap">
+    select 
+    <include refid="Base_Column_List" />
+    from tb_phone_price_detail
+    where phone_price_detail_id = #{phonePriceDetailId,jdbcType=INTEGER}
+  </select>
+  <delete id="deleteByPrimaryKey" parameterType="java.lang.Integer">
+    delete from tb_phone_price_detail
+    where phone_price_detail_id = #{phonePriceDetailId,jdbcType=INTEGER}
+  </delete>
+  <delete id="deleteByExample" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detailExample">
+    delete from tb_phone_price_detail
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </delete>
+  <insert id="insert" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detail">
+    insert into tb_phone_price_detail (phone_price_detail_id, phone_detail_price, 
+      phone_id, phone_detail_id)
+    values (#{phonePriceDetailId,jdbcType=INTEGER}, #{phoneDetailPrice,jdbcType=DOUBLE}, 
+      #{phoneId,jdbcType=INTEGER}, #{phoneDetailId,jdbcType=INTEGER})
+  </insert>
+  <insert id="insertSelective" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detail">
+    insert into tb_phone_price_detail
+    <trim prefix="(" suffix=")" suffixOverrides=",">
+      <if test="phonePriceDetailId != null">
+        phone_price_detail_id,
+      </if>
+      <if test="phoneDetailPrice != null">
+        phone_detail_price,
+      </if>
+      <if test="phoneId != null">
+        phone_id,
+      </if>
+      <if test="phoneDetailId != null">
+        phone_detail_id,
+      </if>
+    </trim>
+    <trim prefix="values (" suffix=")" suffixOverrides=",">
+      <if test="phonePriceDetailId != null">
+        #{phonePriceDetailId,jdbcType=INTEGER},
+      </if>
+      <if test="phoneDetailPrice != null">
+        #{phoneDetailPrice,jdbcType=DOUBLE},
+      </if>
+      <if test="phoneId != null">
+        #{phoneId,jdbcType=INTEGER},
+      </if>
+      <if test="phoneDetailId != null">
+        #{phoneDetailId,jdbcType=INTEGER},
+      </if>
+    </trim>
+  </insert>
+  <select id="countByExample" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detailExample" resultType="java.lang.Long">
+    select count(*) from tb_phone_price_detail
+    <if test="_parameter != null">
+      <include refid="Example_Where_Clause" />
+    </if>
+  </select>
+  <update id="updateByExampleSelective" parameterType="map">
+    update tb_phone_price_detail
+    <set>
+      <if test="record.phonePriceDetailId != null">
+        phone_price_detail_id = #{record.phonePriceDetailId,jdbcType=INTEGER},
+      </if>
+      <if test="record.phoneDetailPrice != null">
+        phone_detail_price = #{record.phoneDetailPrice,jdbcType=DOUBLE},
+      </if>
+      <if test="record.phoneId != null">
+        phone_id = #{record.phoneId,jdbcType=INTEGER},
+      </if>
+      <if test="record.phoneDetailId != null">
+        phone_detail_id = #{record.phoneDetailId,jdbcType=INTEGER},
+      </if>
+    </set>
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByExample" parameterType="map">
+    update tb_phone_price_detail
+    set phone_price_detail_id = #{record.phonePriceDetailId,jdbcType=INTEGER},
+      phone_detail_price = #{record.phoneDetailPrice,jdbcType=DOUBLE},
+      phone_id = #{record.phoneId,jdbcType=INTEGER},
+      phone_detail_id = #{record.phoneDetailId,jdbcType=INTEGER}
+    <if test="_parameter != null">
+      <include refid="Update_By_Example_Where_Clause" />
+    </if>
+  </update>
+  <update id="updateByPrimaryKeySelective" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detail">
+    update tb_phone_price_detail
+    <set>
+      <if test="phoneDetailPrice != null">
+        phone_detail_price = #{phoneDetailPrice,jdbcType=DOUBLE},
+      </if>
+      <if test="phoneId != null">
+        phone_id = #{phoneId,jdbcType=INTEGER},
+      </if>
+      <if test="phoneDetailId != null">
+        phone_detail_id = #{phoneDetailId,jdbcType=INTEGER},
+      </if>
+    </set>
+    where phone_price_detail_id = #{phonePriceDetailId,jdbcType=INTEGER}
+  </update>
+  <update id="updateByPrimaryKey" parameterType="com.hp.springboot_demo.bean.TB_phone_price_detail">
+    update tb_phone_price_detail
+    set phone_detail_price = #{phoneDetailPrice,jdbcType=DOUBLE},
+      phone_id = #{phoneId,jdbcType=INTEGER},
+      phone_detail_id = #{phoneDetailId,jdbcType=INTEGER}
+    where phone_price_detail_id = #{phonePriceDetailId,jdbcType=INTEGER}
+  </update>
+
+  <select id="selectDetailByPhone"   resultType="java.lang.Integer">
+    select phone_detail_id from tb_phone_price_detail where phone_id=#{id}
+  </select>
+</mapper>

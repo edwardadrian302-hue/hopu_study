@@ -1,0 +1,470 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ArtifactsWorkspaceSettings">
+    <artifacts-to-build>
+      <artifact name="ssm_demo:war exploded" />
+    </artifacts-to-build>
+  </component>
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="104b8187-6d9e-4683-bff6-51e36f6dc6e8" name="Default Changelist" comment="">
+      <change beforePath="$PROJECT_DIR$/phone_admin/.mvn/wrapper/MavenWrapperDownloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/phone_admin/.mvn/wrapper/MavenWrapperDownloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/phone_admin/src/main/java/com/hp/phone_admin/service/impl/RoleModuleServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/phone_admin/src/main/java/com/hp/phone_admin/service/impl/RoleModuleServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/phone_admin/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/phone_admin/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/src/main/java/com/hp/shiro/MyRealm.java" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/src/main/java/com/hp/shiro/MyRealm.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/src/main/resources/shiro-2.ini" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/src/main/resources/shiro-2.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/src/test/java/com/hp/shiro/ShiroTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/src/test/java/com/hp/shiro/ShiroTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/shiro/MyRealm.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/shiro/MyRealm.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/shiro/SimpleHashTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/shiro/SimpleHashTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/CallableTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/CallableTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/LockTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/LockTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/RunnableTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/RunnableTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/Test.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/Test.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/ThreadTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/com/hp/test/ThreadTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/classes/shiro-2.ini" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/classes/shiro-2.ini" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/test-classes/com/hp/shiro/ShiroTest.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/test-classes/com/hp/shiro/ShiroTest.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/shiro/target/test-classes/com/hp/shiro/ShiroTest02.class" beforeDir="false" afterPath="$PROJECT_DIR$/shiro/target/test-classes/com/hp/shiro/ShiroTest02.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/springboot_demo/.mvn/wrapper/MavenWrapperDownloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/springboot_demo/.mvn/wrapper/MavenWrapperDownloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/springboot_demo/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/springboot_demo/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/springboot_demo/src/main/java/com/hp/springboot_demo/controller/TBUserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/springboot_demo/src/main/java/com/hp/springboot_demo/controller/TBUserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/springboot_demo/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/springboot_demo/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/springboot_demo1/.mvn/wrapper/MavenWrapperDownloader.java" beforeDir="false" afterPath="$PROJECT_DIR$/springboot_demo1/.mvn/wrapper/MavenWrapperDownloader.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/test/src/main/java/com/hp/test/MyServer.java" beforeDir="false" afterPath="$PROJECT_DIR$/test/src/main/java/com/hp/test/MyServer.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="CodeInsightWorkspaceSettings">
+    <option name="optimizeImportsOnTheFly" value="true" />
+  </component>
+  <component name="DatabaseView">
+    <option name="SHOW_INTERMEDIATE" value="true" />
+    <option name="GROUP_DATA_SOURCES" value="true" />
+    <option name="GROUP_SCHEMA" value="true" />
+    <option name="GROUP_CONTENTS" value="false" />
+    <option name="SORT_POSITIONED" value="false" />
+    <option name="SHOW_EMPTY_GROUPS" value="false" />
+    <option name="AUTO_SCROLL_FROM_SOURCE" value="false" />
+    <option name="HIDDEN_KINDS">
+      <set />
+    </option>
+    <expand />
+    <select />
+  </component>
+  <component name="DefaultGradleProjectSettings">
+    <option name="isMigrated" value="true" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="HTML File" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="FindInProjectRecents">
+    <findStrings>
+      <find>Example_Where_Clause</find>
+      <find>updateByPrimaryKeySelective</find>
+      <find>selectByExample</find>
+      <find>updateByPrimaryKey</find>
+      <find>TbUser</find>
+      <find>myModal</find>
+    </findStrings>
+    <replaceStrings>
+      <replace>springboot_demo</replace>
+      <replace>User</replace>
+    </replaceStrings>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="ROOT_SYNC" value="DONT_SYNC" />
+  </component>
+  <component name="LogFilters">
+    <option name="FILTER_ERRORS" value="false" />
+    <option name="FILTER_WARNINGS" value="false" />
+    <option name="FILTER_INFO" value="true" />
+    <option name="FILTER_DEBUG" value="true" />
+    <option name="CUSTOM_FILTER" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="localRepository" value="D:\Java_Tools\.m2\repository" />
+        <option name="mavenHome" value="D:\idea\IntelliJ IDEA 2020.2.2\plugins\maven\lib\maven3" />
+        <option name="userSettingsFile" value="D:\各种包\apache-maven-3.3.9\conf\settings.xml" />
+      </MavenGeneralSettings>
+    </option>
+    <option name="importingSettings">
+      <MavenImportingSettings>
+        <option name="importAutomatically" value="true" />
+      </MavenImportingSettings>
+    </option>
+  </component>
+  <component name="ProjectId" id="1WK3CFnAFOr3cPMm3JEckMWwjuV" />
+  <component name="ProjectLevelVcsManager" settingsEditedManually="true">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="DatabaseDriversLRU" value="mysql" />
+    <property name="DefaultHtmlFileTemplate" value="HTML File" />
+    <property name="RequestMappingsPanelOrder0" value="0" />
+    <property name="RequestMappingsPanelOrder1" value="1" />
+    <property name="RequestMappingsPanelWidth0" value="75" />
+    <property name="RequestMappingsPanelWidth1" value="75" />
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="SHARE_PROJECT_CONFIGURATION_FILES" value="true" />
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="aspect.path.notification.shown" value="true" />
+    <property name="database.console.LAST_STATE" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../wfx_sys" />
+    <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
+    <property name="nodejs_npm_path_reset_for_default_project" value="true" />
+    <property name="project.structure.last.edited" value="Project" />
+    <property name="project.structure.proportion" value="0.15" />
+    <property name="project.structure.side.proportion" value="0.2" />
+    <property name="settings.editor.selected.configurable" value="MavenSettings" />
+    <property name="show.run.dashboard.notification" value="false" />
+    <property name="vue.rearranger.settings.migration" value="true" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\Maven项目\hopu_study\phone_admin\src\main\resources\static\js" />
+      <recent name="D:\Maven项目\hopu_study\phone_admin\src\main\resources\static\css" />
+      <recent name="D:\Maven项目\hopu_study\springboot_demo1\src\main\webapp" />
+      <recent name="D:\Maven项目\hopu_study" />
+      <recent name="D:\Maven项目\hopu_study\springboot_demo\src\main\webapp" />
+    </key>
+    <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="com.hp.springboot_demo.controller" />
+      <recent name="com.hp.springboot_demo.dao" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\IDEA项目\hopu_study\springboot_demo\src\main\webapp\WEB-INF" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Spring Boot.SpringbootDemoApplication">
+    <configuration name="ShiroTest.testShiroBase" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="shiro" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.hp.shiro.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.hp.shiro" />
+      <option name="MAIN_CLASS_NAME" value="com.hp.shiro.ShiroTest" />
+      <option name="METHOD_NAME" value="testShiroBase" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShiroTest.testShiroBaseJDBC" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="shiro" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.hp.shiro.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.hp.shiro" />
+      <option name="MAIN_CLASS_NAME" value="com.hp.shiro.ShiroTest" />
+      <option name="METHOD_NAME" value="testShiroBaseJDBC" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ShiroTest.testShiroBaseMyRealm" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="shiro" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.hp.shiro.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.hp.shiro" />
+      <option name="MAIN_CLASS_NAME" value="com.hp.shiro.ShiroTest" />
+      <option name="METHOD_NAME" value="testShiroBaseMyRealm" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/hopu_study/springboot_demo/src/main/webapp/html/index.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <configuration name="springboot_demo [package]" type="MavenRunConfiguration" factoryName="Maven" temporary="true">
+      <MavenSettings>
+        <option name="myGeneralSettings" />
+        <option name="myRunnerSettings" />
+        <option name="myRunnerParameters">
+          <MavenRunnerParameters>
+            <option name="profiles">
+              <set />
+            </option>
+            <option name="goals">
+              <list>
+                <option value="package" />
+              </list>
+            </option>
+            <option name="pomFileName" value="pom.xml" />
+            <option name="profilesMap">
+              <map />
+            </option>
+            <option name="resolveToWorkspace" value="false" />
+            <option name="workingDirPath" value="$PROJECT_DIR$/springboot_demo" />
+          </MavenRunnerParameters>
+        </option>
+      </MavenSettings>
+      <method v="2" />
+    </configuration>
+    <configuration name="PhoneAdminApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="phone_admin" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.hp.phone_admin.PhoneAdminApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SpringbootApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="springboot" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.hp.springboot.SpringbootApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="SpringbootDemoApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+      <module name="springboot_demo" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.hp.springboot_demo.SpringbootDemoApplication" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Tomcat" type="#com.intellij.j2ee.web.tomcat.TomcatRunConfigurationFactory" factoryName="Local" APPLICATION_SERVER_NAME="Tomcat 8.0.52" ALTERNATIVE_JRE_ENABLED="false">
+      <option name="UPDATING_POLICY" value="restart-server" />
+      <deployment>
+        <artifact name="ssm_demo:war exploded">
+          <settings>
+            <option name="CONTEXT_PATH" value="/" />
+          </settings>
+        </artifact>
+      </deployment>
+      <server-settings>
+        <option name="BASE_DIRECTORY_NAME" value="Unnamed_hopu_study" />
+        <option name="HTTP_PORT" value="8080" />
+      </server-settings>
+      <predefined_log_file enabled="true" id="Tomcat" />
+      <predefined_log_file enabled="true" id="Tomcat Catalina" />
+      <predefined_log_file id="Tomcat Manager" />
+      <predefined_log_file id="Tomcat Host Manager" />
+      <predefined_log_file id="Tomcat Localhost Access" />
+      <RunnerSettings RunnerId="Debug">
+        <option name="DEBUG_PORT" value="58042" />
+      </RunnerSettings>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Cover">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Debug">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <ConfigurationWrapper VM_VAR="JAVA_OPTS" RunnerId="Run">
+        <option name="USE_ENV_VARIABLES" value="true" />
+        <STARTUP>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </STARTUP>
+        <SHUTDOWN>
+          <option name="USE_DEFAULT" value="true" />
+          <option name="SCRIPT" value="" />
+          <option name="VM_PARAMETERS" value="" />
+          <option name="PROGRAM_PARAMETERS" value="" />
+        </SHUTDOWN>
+      </ConfigurationWrapper>
+      <method v="2">
+        <option name="Make" enabled="true" />
+        <option name="BuildArtifacts" enabled="true">
+          <artifact name="ssm_demo:war exploded" />
+        </option>
+      </method>
+    </configuration>
+    <list>
+      <item itemvalue="JavaScript Debug.index.html" />
+      <item itemvalue="JUnit.ShiroTest.testShiroBase" />
+      <item itemvalue="JUnit.ShiroTest.testShiroBaseJDBC" />
+      <item itemvalue="JUnit.ShiroTest.testShiroBaseMyRealm" />
+      <item itemvalue="Maven.springboot_demo [package]" />
+      <item itemvalue="Spring Boot.PhoneAdminApplication" />
+      <item itemvalue="Spring Boot.SpringbootApplication" />
+      <item itemvalue="Spring Boot.SpringbootDemoApplication" />
+      <item itemvalue="Tomcat Server.Tomcat" />
+    </list>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.ShiroTest.testShiroBaseMyRealm" />
+        <item itemvalue="JUnit.ShiroTest.testShiroBaseJDBC" />
+        <item itemvalue="JUnit.ShiroTest.testShiroBase" />
+        <item itemvalue="Maven.springboot_demo [package]" />
+        <item itemvalue="JavaScript Debug.index.html" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="104b8187-6d9e-4683-bff6-51e36f6dc6e8" name="Default Changelist" comment="" />
+      <created>1576910475703</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1576910475703</updated>
+      <workItem from="1576910478156" duration="2294000" />
+      <workItem from="1576913262266" duration="846000" />
+      <workItem from="1577060504045" duration="13345000" />
+      <workItem from="1577083975814" duration="12346000" />
+      <workItem from="1577100513796" duration="5753000" />
+      <workItem from="1577147239805" duration="3249000" />
+      <workItem from="1577150563051" duration="9289000" />
+      <workItem from="1577162153337" duration="15859000" />
+      <workItem from="1577233732500" duration="30183000" />
+      <workItem from="1577319477205" duration="23738000" />
+      <workItem from="1577407487576" duration="15447000" />
+      <workItem from="1577499546826" duration="3531000" />
+      <workItem from="1577516072333" duration="939000" />
+      <workItem from="1577517251339" duration="119000" />
+      <workItem from="1577666283145" duration="27705000" />
+      <workItem from="1577751510042" duration="16547000" />
+      <workItem from="1577924497736" duration="15695000" />
+      <workItem from="1578013526342" duration="4048000" />
+      <workItem from="1578040564121" duration="609000" />
+      <workItem from="1578272568702" duration="9641000" />
+      <workItem from="1578290964540" duration="18342000" />
+      <workItem from="1578356290370" duration="7815000" />
+      <workItem from="1578366808190" duration="18007000" />
+      <workItem from="1578442756392" duration="20840000" />
+      <workItem from="1578477842773" duration="9916000" />
+      <workItem from="1578529232278" duration="6827000" />
+      <workItem from="1578536286721" duration="21475000" />
+      <workItem from="1578616464310" duration="13813000" />
+      <workItem from="1578636569575" duration="2362000" />
+      <workItem from="1578884335666" duration="4739000" />
+      <workItem from="1578961537832" duration="533000" />
+      <workItem from="1578975669127" duration="492000" />
+      <workItem from="1578982243397" duration="104000" />
+      <workItem from="1578982374086" duration="2522000" />
+      <workItem from="1578987287014" duration="104000" />
+      <workItem from="1579052374659" duration="2034000" />
+      <workItem from="1580289343627" duration="429000" />
+      <workItem from="1580290834076" duration="622000" />
+      <workItem from="1580291794156" duration="128000" />
+      <workItem from="1580291948747" duration="5000" />
+      <workItem from="1580697809073" duration="48000" />
+      <workItem from="1581217020860" duration="3009000" />
+      <workItem from="1581307767411" duration="1836000" />
+      <workItem from="1581313100907" duration="2224000" />
+      <workItem from="1581321207745" duration="18000" />
+      <workItem from="1581326750596" duration="3689000" />
+      <workItem from="1581476038933" duration="2094000" />
+      <workItem from="1581644991469" duration="1046000" />
+      <workItem from="1581650651695" duration="67000" />
+      <workItem from="1585708491848" duration="71000" />
+      <workItem from="1590113399486" duration="1310000" />
+      <workItem from="1590215029583" duration="973000" />
+      <workItem from="1590223948849" duration="2220000" />
+      <workItem from="1591583466628" duration="3819000" />
+      <workItem from="1591837330290" duration="2032000" />
+      <workItem from="1591931297620" duration="26000" />
+      <workItem from="1615541508424" duration="307000" />
+      <workItem from="1615788400066" duration="698000" />
+      <workItem from="1615790790911" duration="616000" />
+      <workItem from="1616056196619" duration="1371000" />
+      <workItem from="1619061160808" duration="2270000" />
+      <workItem from="1619065496809" duration="278000" />
+      <workItem from="1619066143360" duration="39000" />
+      <workItem from="1619075079438" duration="420000" />
+      <workItem from="1678978760273" duration="27000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TodoView">
+    <todo-panel id="selected-file">
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+    <todo-panel id="all">
+      <are-packages-shown value="true" />
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="1" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State>
+              <option name="COLUMN_ORDER" />
+            </State>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+  <component name="WindowStateProjectService">
+    <state x="549" y="170" key="FileChooserDialogImpl" timestamp="1678978783152">
+      <screen x="0" y="0" width="1536" height="824" />
+    </state>
+    <state x="549" y="170" key="FileChooserDialogImpl/0.0.1536.824@0.0.1536.824" timestamp="1678978783152" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/phone_admin/src/main/java/com/hp/phone_admin/realm/UserRealm.java</url>
+          <line>36</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
+</project>

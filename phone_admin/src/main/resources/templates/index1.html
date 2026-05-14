@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>回购网后台管理系统</title>
+</head>
+<body>
+   <h1 th:text="${msg}">测试</h1>
+<p th:each="user:${users}" th:text="${user.userName}">
+用户名:
+</p>
+</body>
+</html>
